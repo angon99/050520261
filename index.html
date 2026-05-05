@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9eb6929fffe1ae465f1e85b751034584 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>7</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>4</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>04/05/2026</span>
+                <span style="font-weight: bold;">14</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Tsotsil</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>MPCOI</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Otomí</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahuas</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mayas</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mayos</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            <div style='color: #666; font-size: 10px; text-align: center;'>... y 5 más</div>
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 04/05/2026 a 04/05/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        14
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_9eb6929fffe1ae465f1e85b751034584" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9eb6929fffe1ae465f1e85b751034584 = L.map(
+                "map_9eb6929fffe1ae465f1e85b751034584",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_8a54e5ad359522beb5172315fefd5eb0 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_8a54e5ad359522beb5172315fefd5eb0.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var feature_group_f284c3a4bbb35b33ade06ca02fd97f12 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_f284c3a4bbb35b33ade06ca02fd97f12.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var feature_group_ef87fa4cef99ca84cd9536b842263e77 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_e6d78f70e7c3aba880a5e7566f0a05db = L.circleMarker(
+                [16.3089843, -92.6379347],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_ef87fa4cef99ca84cd9536b842263e77);
+        
+    
+        var popup_638aa5b406472d8ba4fef5f3f14935b0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_82154733d3a55479add5a011892ba92b = $(`<div id="html_82154733d3a55479add5a011892ba92b" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>La comunidad indígena tsotsil bienes comunales OCEZ - "Casa Del Pueblo"</strong><br>                 <small><strong>📌Lugar:</strong> Venustiano Carranza, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Tsotsil</small><br>                 <small><strong>🌍Tipo:</strong> Personas indígenas desaparecidas</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     Conmemora el quinto aniversario luctuoso del asesinato de nuestros compañeros que en vida llevaron                 </p>                 <a href='https://x.com/SolisInforma/status/2051309783978815690?s=20' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_638aa5b406472d8ba4fef5f3f14935b0.setContent(html_82154733d3a55479add5a011892ba92b);
+            
+        
+
+        circle_marker_e6d78f70e7c3aba880a5e7566f0a05db.bindPopup(popup_638aa5b406472d8ba4fef5f3f14935b0)
+        ;
+
+        
+    
+    
+            circle_marker_e6d78f70e7c3aba880a5e7566f0a05db.bindTooltip(
+                `<div>
+                     Tsotsil - La comunidad indígena tsotsil bienes comunales OCEZ - "Casa Del Pueblo"
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_ef87fa4cef99ca84cd9536b842263e77.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var feature_group_65b205db97ff87d6e17b8e600a8bff62 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_e88fa8ab4b059e5d0aa040db4c177d83 = L.circleMarker(
+                [16.3089843, -92.6379347],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_65b205db97ff87d6e17b8e600a8bff62);
+        
+    
+        var popup_771a72e7a4693ec5fe063df15be27c2d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3e0e4ce9dc6f0f9f290a2c809707d791 = $(`<div id="html_3e0e4ce9dc6f0f9f290a2c809707d791" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>OCEZ-CP conmemora a víctimas de emboscada y exige solución a conflicto agrario</strong><br>                 <small><strong>📌Lugar:</strong> Venustiano Carranza, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Tsotsil</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     Pobladores de la comunidad indígena tsotsil de Bienes Comunales de la Organización Campesina Casa del Pueblo (OCEZ-CP)                 </p>                 <a href='https://oem.com.mx/elheraldodechiapas/local/conmemoran-asesinato-de-campesinos-en-chiapas-exigen-fin-al-conflicto-agrario-29804431' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_771a72e7a4693ec5fe063df15be27c2d.setContent(html_3e0e4ce9dc6f0f9f290a2c809707d791);
+            
+        
+
+        circle_marker_e88fa8ab4b059e5d0aa040db4c177d83.bindPopup(popup_771a72e7a4693ec5fe063df15be27c2d)
+        ;
+
+        
+    
+    
+            circle_marker_e88fa8ab4b059e5d0aa040db4c177d83.bindTooltip(
+                `<div>
+                     Tsotsil - OCEZ-CP conmemora a víctimas de emboscada y exige solución a conflicto agrario
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_65b205db97ff87d6e17b8e600a8bff62.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var feature_group_3ba0ebe08751a7a72cefb0e79fe8d25d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_ffa1752e2212b06e0c38640e22411def = L.circleMarker(
+                [26.7089186, -108.325282],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3ba0ebe08751a7a72cefb0e79fe8d25d);
+        
+    
+        var popup_d92a6530b0c1cdcd3a1425040b5adbb9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4713a847fa9fac00e1bbf8282afe6a89 = $(`<div id="html_4713a847fa9fac00e1bbf8282afe6a89" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Operativo Antinarco en Chihuahua se Convierte en Conflicto Político</strong><br>                 <small><strong>📌Lugar:</strong> Choix, Sinaloa</small><br>                 <small><strong>👥Pueblo:</strong> Rarámuri</small><br>                 <small><strong>🌍Tipo:</strong> Político</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     Localizado en una zona serrana de difícil acceso, rodeada de comunidades rarámuri y minas                 </p>                 <a href='https://diariocambio22.mx/operativo-antinarco-en-chihuahua-se-convierte-en-conflicto-politico/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_d92a6530b0c1cdcd3a1425040b5adbb9.setContent(html_4713a847fa9fac00e1bbf8282afe6a89);
+            
+        
+
+        circle_marker_ffa1752e2212b06e0c38640e22411def.bindPopup(popup_d92a6530b0c1cdcd3a1425040b5adbb9)
+        ;
+
+        
+    
+    
+            circle_marker_ffa1752e2212b06e0c38640e22411def.bindTooltip(
+                `<div>
+                     Rarámuri - Operativo Antinarco en Chihuahua se Convierte en Conflicto Político
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_3ba0ebe08751a7a72cefb0e79fe8d25d.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var feature_group_af0fb2d0908189d95abfa5866a9b7bc2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_af0fb2d0908189d95abfa5866a9b7bc2.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var feature_group_7952b0e3a626c12bfc0f3fbe1f8698d8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_c39bc2c744b936c95366dcf157710dd1 = L.circleMarker(
+                [19.298492, -99.0368418],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7952b0e3a626c12bfc0f3fbe1f8698d8);
+        
+    
+        var popup_18068711e11d978ee78027c5c3cf7c25 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_904641038931529be782c075cfd7deab = $(`<div id="html_904641038931529be782c075cfd7deab" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Colectivos indígenas y sobrevivientes de caso Atenco encabezan marchas de hoy en CdMx</strong><br>                 <small><strong>📌Lugar:</strong> Santiago Zapotitlán, CDMX</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     Este lunes 4 de mayo de 2026 están previstas varias movilizaciones sociales en la Ciudad de México                 </p>                 <a href='https://www.unotv.com/estados/ciudad-de-mexico/organizaciones-y-colectivos-indigenas-encabezan-las-movilizaciones-en-cdmx-este-4-mayo/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_18068711e11d978ee78027c5c3cf7c25.setContent(html_904641038931529be782c075cfd7deab);
+            
+        
+
+        circle_marker_c39bc2c744b936c95366dcf157710dd1.bindPopup(popup_18068711e11d978ee78027c5c3cf7c25)
+        ;
+
+        
+    
+    
+            circle_marker_c39bc2c744b936c95366dcf157710dd1.bindTooltip(
+                `<div>
+                     Nahuas - Colectivos indígenas y sobrevivientes de caso Atenco encabezan marchas de hoy en CdMx
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_52f8654f58d2a86436cc921a2afcfa40 = L.circleMarker(
+                [19.4654603, -99.1624024],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7952b0e3a626c12bfc0f3fbe1f8698d8);
+        
+    
+        var popup_c46b8e641c5423715ac83d513b54c30a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_13f443273ba40f730510fada96843167 = $(`<div id="html_13f443273ba40f730510fada96843167" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Publicación de Movimiento de Pueblos, Comunidades y Organizaciones Indígenas-MPCOI</strong><br>                 <small><strong>📌Lugar:</strong> Catedral, CDMX</small><br>                 <small><strong>👥Pueblo:</strong> MPCOI</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     Movimiento de Pueblos, Comunidades y Organizaciones Indígenas-MPCOI                 </p>                 <a href='https://www.facebook.com/story.php?story_fbid=122179731188773138&id=61573194145771&rdid=Rz39jDywzkBYFq6Z' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_c46b8e641c5423715ac83d513b54c30a.setContent(html_13f443273ba40f730510fada96843167);
+            
+        
+
+        circle_marker_52f8654f58d2a86436cc921a2afcfa40.bindPopup(popup_c46b8e641c5423715ac83d513b54c30a)
+        ;
+
+        
+    
+    
+            circle_marker_52f8654f58d2a86436cc921a2afcfa40.bindTooltip(
+                `<div>
+                     MPCOI - Publicación de Movimiento de Pueblos, Comunidades y Organizaciones Indígenas-MPCOI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a7d58f879f2502d3172f88cc6d42d7a = L.circleMarker(
+                [19.4361649, -99.1406403],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7952b0e3a626c12bfc0f3fbe1f8698d8);
+        
+    
+        var popup_094b983a8fe05a36ca1b36a8a730ca48 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5f1f3b9a701e48b814b80a9b39c25191 = $(`<div id="html_5f1f3b9a701e48b814b80a9b39c25191" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Cancelan misa vinculada a Hernán Cortés en CDMX tras protestas indígenas</strong><br>                 <small><strong>📌Lugar:</strong> Bellas Artes, CDMX</small><br>                 <small><strong>👥Pueblo:</strong> MPCOI</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     La Arquidiócesis Primada de México canceló una misa en la Catedral Metropolitana relacionada con el musical sobre Hernán...                 </p>                 <a href='https://www.instagram.com/p/DX7uvRBgDDQ/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_094b983a8fe05a36ca1b36a8a730ca48.setContent(html_5f1f3b9a701e48b814b80a9b39c25191);
+            
+        
+
+        circle_marker_1a7d58f879f2502d3172f88cc6d42d7a.bindPopup(popup_094b983a8fe05a36ca1b36a8a730ca48)
+        ;
+
+        
+    
+    
+            circle_marker_1a7d58f879f2502d3172f88cc6d42d7a.bindTooltip(
+                `<div>
+                     MPCOI - Cancelan misa vinculada a Hernán Cortés en CDMX tras protestas indígenas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba00288643f2626f2a1d74a30ba493a3 = L.circleMarker(
+                [16.413329, -94.9118795],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7952b0e3a626c12bfc0f3fbe1f8698d8);
+        
+    
+        var popup_01f283b21d2ff7a2ae260e2e3946b645 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_42c665e4afeec149b06f94510d15f143 = $(`<div id="html_42c665e4afeec149b06f94510d15f143" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Mapa Lidxi Ca Bidó’: Sitios sagrados en Juchitán, cercados por parque eólicos, denuncia investigador</strong><br>                 <small><strong>📌Lugar:</strong> Juchitán de Zaragoza, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Zapoteco del Istmo</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     Luego de un arduo trabajo de investigación el maestro en Desarrollo Cultural                 </p>                 <a href='https://www.educaoaxaca.org/mapa-lidxi-ca-bido-sitios-sagrados-en-juchitan-cercados-por-parque-eolicos-denuncia-investigador/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_01f283b21d2ff7a2ae260e2e3946b645.setContent(html_42c665e4afeec149b06f94510d15f143);
+            
+        
+
+        circle_marker_ba00288643f2626f2a1d74a30ba493a3.bindPopup(popup_01f283b21d2ff7a2ae260e2e3946b645)
+        ;
+
+        
+    
+    
+            circle_marker_ba00288643f2626f2a1d74a30ba493a3.bindTooltip(
+                `<div>
+                     Zapoteco del Istmo - Mapa Lidxi Ca Bidó’: Sitios sagrados en Juchitán, cercados por parque eólicos, denuncia investigador
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_7952b0e3a626c12bfc0f3fbe1f8698d8.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var feature_group_565cae2993818bd2bc879e4e172dc93b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_565cae2993818bd2bc879e4e172dc93b.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var feature_group_8ed39aae1d9cca3e7b1757f56306e48b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_8ed39aae1d9cca3e7b1757f56306e48b.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var feature_group_093bdd426a41bca4a04949416bde9cda = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_408f6a8576354dd7c9620e74234ec4a9 = L.circleMarker(
+                [20.429647, -87.6529306],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_093bdd426a41bca4a04949416bde9cda);
+        
+    
+        var popup_82368af3572148dd9ab1af6a2bc09f15 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_628f673eea3464dcdbeb56ffd72224bc = $(`<div id="html_628f673eea3464dcdbeb56ffd72224bc" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Adiós Tren Maya: la Máxima Corte decretó la suspensión definitiva del tramo 5 hasta que se acaten esta condición obligatoria</strong><br>                 <small><strong>📌Lugar:</strong> Tulum, Quintana Roo</small><br>                 <small><strong>👥Pueblo:</strong> Mayas</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     El proyecto ferroviario más ambicioso del último sexenio vuelve a quedar en el centro del debate nacional. Un juez feder...                 </p>                 <a href='https://www.cronista.com/agencias/adios-tren-maya-la-maxima-corte-decreto-la-suspension-definitiva-del-tramo-5-hasta-que-se-acaten-esta-condicion-obligatoria/?outputType=amp-type' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_82368af3572148dd9ab1af6a2bc09f15.setContent(html_628f673eea3464dcdbeb56ffd72224bc);
+            
+        
+
+        circle_marker_408f6a8576354dd7c9620e74234ec4a9.bindPopup(popup_82368af3572148dd9ab1af6a2bc09f15)
+        ;
+
+        
+    
+    
+            circle_marker_408f6a8576354dd7c9620e74234ec4a9.bindTooltip(
+                `<div>
+                     Mayas - Adiós Tren Maya: la Máxima Corte decretó la suspensión definitiva del tramo 5 hasta que se acaten esta condición obligatoria
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8085f3de88aaff481bbc9ccf21ac62c1 = L.circleMarker(
+                [27.0459378, -109.6779996],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_093bdd426a41bca4a04949416bde9cda);
+        
+    
+        var popup_4e38f2fe4812497a1b6099b6e6e4a993 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dde21753a1b92b6f5d57c96e6f59ed54 = $(`<div id="html_dde21753a1b92b6f5d57c96e6f59ed54" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Sin freno, tala de mezquites</strong><br>                 <small><strong>📌Lugar:</strong> Etchojoa, Sonora</small><br>                 <small><strong>👥Pueblo:</strong> Mayos</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     En riesgo la actividad apícola en Sonora. La tala de árboles endémicos como el mezquite no tiene freno en el sur de Sono...                 </p>                 <a href='https://diariodelyaqui.mx/sonora/la-tala-de-arboles-endemicos-como-el-mezquite-no-tiene-freno/133198' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_4e38f2fe4812497a1b6099b6e6e4a993.setContent(html_dde21753a1b92b6f5d57c96e6f59ed54);
+            
+        
+
+        circle_marker_8085f3de88aaff481bbc9ccf21ac62c1.bindPopup(popup_4e38f2fe4812497a1b6099b6e6e4a993)
+        ;
+
+        
+    
+    
+            circle_marker_8085f3de88aaff481bbc9ccf21ac62c1.bindTooltip(
+                `<div>
+                     Mayos - Sin freno, tala de mezquites
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_200a31a94fd93358dd44cb7360e4e61f = L.circleMarker(
+                [20.97249, -100.8413373],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_093bdd426a41bca4a04949416bde9cda);
+        
+    
+        var popup_ed798227c041b7f5d5dbd208353c9542 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7f926a045576a82fb2d516662b4ed273 = $(`<div id="html_7f926a045576a82fb2d516662b4ed273" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Pescadores de Presa Allende piden apoyos económicos tras años de afectación por lirio</strong><br>                 <small><strong>📌Lugar:</strong> La Cruz del Palmar, Guanajuato</small><br>                 <small><strong>👥Pueblo:</strong> Otomí</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     Sus ingresos han caído drásticamente; una red de pesca cuesta hasta mil 200 pesos. Las especies como bagre o lobina                 </p>                 <a href='https://periodicocorreo.com.mx/san-miguel/2026/may/03/pescadores-de-presa-allende-piden-apoyos-economicos-tras-anos-de-afectacion-por-lirio-155962.html' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_ed798227c041b7f5d5dbd208353c9542.setContent(html_7f926a045576a82fb2d516662b4ed273);
+            
+        
+
+        circle_marker_200a31a94fd93358dd44cb7360e4e61f.bindPopup(popup_ed798227c041b7f5d5dbd208353c9542)
+        ;
+
+        
+    
+    
+            circle_marker_200a31a94fd93358dd44cb7360e4e61f.bindTooltip(
+                `<div>
+                     Otomí - Pescadores de Presa Allende piden apoyos económicos tras años de afectación por lirio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_67b489d4c9dd7e10c70c18b500625f63 = L.circleMarker(
+                [19.2534859, -99.0567766],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_093bdd426a41bca4a04949416bde9cda);
+        
+    
+        var popup_40a64e97f34ce636c09b9e84bfa7ea13 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6f4a26f2d59c161a8679af3e6dd81e35 = $(`<div id="html_6f4a26f2d59c161a8679af3e6dd81e35" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Asamblea por el Común y Contra la Guerra convoca Jornadas Antimundialistas en la CDMX</strong><br>                 <small><strong>📌Lugar:</strong> San Gregorio Atlapulco, CDMX</small><br>                 <small><strong>👥Pueblo:</strong> Otomí</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     El comunicado de la Asamblea no reduce su crítica a lo deportivo ni a lo económico                 </p>                 <a href='https://www.somoselmedio.com/asamblea-comun-contra-guerra-jornadas-antimundialistas-cdmx/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_40a64e97f34ce636c09b9e84bfa7ea13.setContent(html_6f4a26f2d59c161a8679af3e6dd81e35);
+            
+        
+
+        circle_marker_67b489d4c9dd7e10c70c18b500625f63.bindPopup(popup_40a64e97f34ce636c09b9e84bfa7ea13)
+        ;
+
+        
+    
+    
+            circle_marker_67b489d4c9dd7e10c70c18b500625f63.bindTooltip(
+                `<div>
+                     Otomí - Asamblea por el Común y Contra la Guerra convoca Jornadas Antimundialistas en la CDMX
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2cc657c06baecf44ffe220bdefc35382 = L.circleMarker(
+                [19.100833, -98.514444],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_093bdd426a41bca4a04949416bde9cda);
+        
+    
+        var popup_75cb5ea7c3f561221649dac0003f4dc2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b4c6bee3c13ae87796b6370dab780fe4 = $(`<div id="html_b4c6bee3c13ae87796b6370dab780fe4" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Conagua abandona a campesinos, pero beneficia a los empresarios, denuncian productores</strong><br>                 <small><strong>📌Lugar:</strong> San Mateo Ozolco, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Náhuatl</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     Más de medio millar de campesinos, integrantes de comités de administración del líquido, productores agrícolas y represe...                 </p>                 <a href='https://www.lajornadadeoriente.com.mx/puebla/foro-hidrico-tepeaca-campesinos-reclamos-agua-reformas/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_75cb5ea7c3f561221649dac0003f4dc2.setContent(html_b4c6bee3c13ae87796b6370dab780fe4);
+            
+        
+
+        circle_marker_2cc657c06baecf44ffe220bdefc35382.bindPopup(popup_75cb5ea7c3f561221649dac0003f4dc2)
+        ;
+
+        
+    
+    
+            circle_marker_2cc657c06baecf44ffe220bdefc35382.bindTooltip(
+                `<div>
+                     Náhuatl - Conagua abandona a campesinos, pero beneficia a los empresarios, denuncian productores
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46c7532432fafbd611dbdedfde48f71c = L.circleMarker(
+                [17.7254965, -96.9221941],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_093bdd426a41bca4a04949416bde9cda);
+        
+    
+        var popup_0512860112619adbeb1827e58d2b4d45 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f35148cbe195957144c60f285d9f05e3 = $(`<div id="html_f35148cbe195957144c60f285d9f05e3" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Denuncian sobreexplotación del Río Grande y afectaciones ambientales en Cuicatlán, Oaxaca</strong><br>                 <small><strong>📌Lugar:</strong> San Juan Bautista Cuicatlán, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Cuicateco</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     Cada día, una imagen se repite sobre la carretera federal 135 que conecta a la ciudad de Oaxaca con San Juan Bautista Cu...                 </p>                 <a href='https://oaxaca.eluniversal.com.mx/sociedad/denuncian-sobreexplotacion-del-rio-grande-y-afectaciones-ambientales-en-cuicatlan-oaxaca/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_0512860112619adbeb1827e58d2b4d45.setContent(html_f35148cbe195957144c60f285d9f05e3);
+            
+        
+
+        circle_marker_46c7532432fafbd611dbdedfde48f71c.bindPopup(popup_0512860112619adbeb1827e58d2b4d45)
+        ;
+
+        
+    
+    
+            circle_marker_46c7532432fafbd611dbdedfde48f71c.bindTooltip(
+                `<div>
+                     Cuicateco - Denuncian sobreexplotación del Río Grande y afectaciones ambientales en Cuicatlán, Oaxaca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_78abc77ff7c6778e80a0611eee9e2604 = L.circleMarker(
+                [19.3419761, -99.2797931],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_093bdd426a41bca4a04949416bde9cda);
+        
+    
+        var popup_c6a01a3fdea2dd661b5d209196423764 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c1bc6b27990a070949e6887018f1f44b = $(`<div id="html_c1bc6b27990a070949e6887018f1f44b" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>La SEDEMA impide el derribo de árboles centenarios en "El Ocotal"</strong><br>                 <small><strong>📌Lugar:</strong> San Mateo Tlaltenango, CDMX</small><br>                 <small><strong>👥Pueblo:</strong> Nahua y Otomí</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 04/05/2026</small><br>                 <p style="font-size:11px;">                     La SEDEMA registró tala árboles un polígono de mil 38o metros cuadrados en Cuajimalpa, sin autorizaciones                 </p>                 <a href='https://fabricadeperiodismo.com/noticias/arboles-cuajimalpa-el-ocotal/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_c6a01a3fdea2dd661b5d209196423764.setContent(html_c1bc6b27990a070949e6887018f1f44b);
+            
+        
+
+        circle_marker_78abc77ff7c6778e80a0611eee9e2604.bindPopup(popup_c6a01a3fdea2dd661b5d209196423764)
+        ;
+
+        
+    
+    
+            circle_marker_78abc77ff7c6778e80a0611eee9e2604.bindTooltip(
+                `<div>
+                     Nahua y Otomí - La SEDEMA impide el derribo de árboles centenarios en "El Ocotal"
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_093bdd426a41bca4a04949416bde9cda.addTo(map_9eb6929fffe1ae465f1e85b751034584);
+        
+    
+            var layer_control_b7b7911b00067d19ddf58aa44e154545_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_8a54e5ad359522beb5172315fefd5eb0,
+                },
+                overlays :  {
+                    "Crimen organizado" : feature_group_f284c3a4bbb35b33ade06ca02fd97f12,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_ef87fa4cef99ca84cd9536b842263e77,
+                    "Agrario" : feature_group_65b205db97ff87d6e17b8e600a8bff62,
+                    "Pol\u00edtico" : feature_group_3ba0ebe08751a7a72cefb0e79fe8d25d,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_af0fb2d0908189d95abfa5866a9b7bc2,
+                    "Social" : feature_group_7952b0e3a626c12bfc0f3fbe1f8698d8,
+                    "Religioso" : feature_group_565cae2993818bd2bc879e4e172dc93b,
+                    "Electoral" : feature_group_8ed39aae1d9cca3e7b1757f56306e48b,
+                    "Medioambiental" : feature_group_093bdd426a41bca4a04949416bde9cda,
+                },
+            };
+            let layer_control_b7b7911b00067d19ddf58aa44e154545 = L.control.layers(
+                layer_control_b7b7911b00067d19ddf58aa44e154545_layers.base_layers,
+                layer_control_b7b7911b00067d19ddf58aa44e154545_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_9eb6929fffe1ae465f1e85b751034584);
+
+        
+    
+            map_9eb6929fffe1ae465f1e85b751034584.fitBounds(
+                [[19.298492, -99.0368418], [20.429647, -87.6529306], [16.3089843, -92.6379347], [27.0459378, -109.6779996], [19.4654603, -99.1624024], [19.4361649, -99.1406403], [20.97249, -100.8413373], [19.2534859, -99.0567766], [19.100833, -98.514444], [26.7089186, -108.325282], [16.3089843, -92.6379347], [16.413329, -94.9118795], [17.7254965, -96.9221941], [19.3419761, -99.2797931]],
+                {}
+            );
+        
+</script>
+</html>
